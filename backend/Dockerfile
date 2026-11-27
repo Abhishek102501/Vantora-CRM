@@ -5,6 +5,20 @@ WORKDIR /workspace
 COPY pom.xml .
 COPY src src
 
+# Use Google's mirror of Maven Central
+RUN mkdir -p /root/.m2 && \
+    printf '%s\n' \
+    '<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">' \
+    '  <mirrors>' \
+    '    <mirror>' \
+    '      <id>google-central</id>' \
+    '      <name>Google Maven Central Mirror</name>' \
+    '      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>' \
+    '      <mirrorOf>central</mirrorOf>' \
+    '    </mirror>' \
+    '  </mirrors>' \
+    '</settings>' > /root/.m2/settings.xml
+    
 # Retry Maven downloads in case Maven Central rate-limits the build
 RUN for i in 1 2 3; do \
       mvn -U -B clean package -DskipTests && break; \
