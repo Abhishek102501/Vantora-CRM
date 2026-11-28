@@ -130,7 +130,9 @@ springdoc:
     tags-sorter: alpha
 
 logging:
-  pattern:
-    level: "%5p [traceId=%X{traceId:-}]"
   level:
-    com.mtcrm: INFO
+    org.springframework.context.support: DEBUG
+    org.springframework.beans.factory.support: INFO
+    org.springframework.data.repository.config: DEBUG
+    org.springframework.data.repository.core.support: DEBUG
+    org.springframework.data.jpa.repository.query: DEBUG
